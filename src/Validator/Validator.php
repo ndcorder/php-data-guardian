@@ -53,13 +53,15 @@ final class Validator
 
             // Nested validation
             if ($propertyRules->validateNested && $value !== null) {
-                $this->validateNested(
-                    $value,
-                    $propertyRules->propertyName,
-                    $propertyRules->isCollection,
-                    $groups,
-                    $result,
-                );
+                if ($this->matchesGroups($propertyRules->nestedGroups, $groups)) {
+                    $this->validateNested(
+                        $value,
+                        $propertyRules->propertyName,
+                        $propertyRules->isCollection,
+                        $groups,
+                        $result,
+                    );
+                }
             }
         }
 

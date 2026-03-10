@@ -24,19 +24,31 @@ final class PlanBuilder
             $rules = [];
             $validateNested = false;
             $isCollection = false;
+            $nestedGroups = [];
 
             foreach ($property->getAttributes() as $attribute) {
-                $instance = $attribute->newInstance();
+                $attributeClass = $attribute->getName();
 
-                if ($instance instanceof Valid) {
-                    $validateNested = true;
-                    $isCollection = $this->isCollectionProperty($property);
+                if (!class_exists($attributeClass)) {
                     continue;
                 }
 
-                if ($instance instanceof RuleInterface) {
-                    $rules[] = $instance;
+                if ($attributeClass === Valid::class || is_subclass_of($attributeClass, Valid::class)) {
+                    /** @var Valid $validAttr */
+                    $validAttr = $attribute->newInstance();
+                    $validateNested = true;
+                    $isCollection = $this->isCollectionProperty($property);
+                    $nestedGroups = $validAttr->groups;
+                    continue;
                 }
+
+                if (!is_subclass_of($attributeClass, RuleInterface::class)) {
+                    continue;
+                }
+
+                /** @var RuleInterface $rule */
+                $rule = $attribute->newInstance();
+                $rules[] = $rule;
             }
 
             if ($rules !== [] || $validateNested) {
@@ -45,6 +57,7 @@ final class PlanBuilder
                     rules: $rules,
                     validateNested: $validateNested,
                     isCollection: $isCollection,
+                    nestedGroups: $nestedGroups,
                 );
             }
         }

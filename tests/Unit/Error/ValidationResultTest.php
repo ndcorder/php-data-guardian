@@ -39,6 +39,16 @@ it('merges results without prefix', function (): void {
     expect($parent->getErrors()[0]->propertyPath)->toBe('name');
 });
 
+it('is countable', function (): void {
+    $result = new ValidationResult();
+    expect(count($result))->toBe(0);
+
+    $result->addError(new ValidationError('a', 'msg', 'Rule'));
+    $result->addError(new ValidationError('b', 'msg', 'Rule'));
+
+    expect(count($result))->toBe(2);
+});
+
 it('converts to JSON', function (): void {
     $result = new ValidationResult();
     $result->addError(new ValidationError('name', 'Required', 'NotBlank'));

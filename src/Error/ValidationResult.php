@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace DataGuardian\Error;
 
-final class ValidationResult
+final class ValidationResult implements \Countable
 {
     /** @var list<ValidationError> */
     private array $errors = [];
@@ -53,6 +53,11 @@ final class ValidationResult
             static fn (ValidationError $error): array => $error->toArray(),
             $this->errors,
         );
+    }
+
+    public function count(): int
+    {
+        return count($this->errors);
     }
 
     public function toJson(int $flags = 0): string

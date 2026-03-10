@@ -31,7 +31,6 @@ final class RequiredIf extends AbstractRule
         }
 
         $prop = $ref->getProperty($this->field);
-        $prop->setAccessible(true);
 
         if (!$prop->isInitialized($object)) {
             return null;

@@ -38,7 +38,11 @@ final class FileCache implements CacheInterface
 
     public function set(string $key, mixed $value): void
     {
-        file_put_contents($this->getPath($key), serialize($value));
+        $result = file_put_contents($this->getPath($key), serialize($value), LOCK_EX);
+
+        if ($result === false) {
+            throw new \RuntimeException('Failed to write cache file: ' . $this->getPath($key));
+        }
     }
 
     private function getPath(string $key): string
