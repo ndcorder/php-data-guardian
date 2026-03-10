@@ -12,5 +12,6 @@ final readonly class ValidationPlan
     public function __construct(
         public string $className,
         public array $properties,
-    ) {}
+    ) {
+    }
 }

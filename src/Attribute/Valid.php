@@ -14,5 +14,6 @@ final class Valid
      */
     public function __construct(
         public readonly array $groups = [],
-    ) {}
+    ) {
+    }
 }

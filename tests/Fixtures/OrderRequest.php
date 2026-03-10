@@ -15,11 +15,10 @@ final class OrderRequest
     public function __construct(
         #[NotBlank]
         public readonly string $orderId,
-
         #[Valid]
         public readonly Address $billingAddress,
-
         #[Valid]
         public readonly array $addresses,
-    ) {}
+    ) {
+    }
 }

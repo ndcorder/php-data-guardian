@@ -15,7 +15,8 @@ final readonly class ValidationError
         public string $rule,
         public array $parameters = [],
         public mixed $invalidValue = null,
-    ) {}
+    ) {
+    }
 
     /**
      * @return array{propertyPath: string, message: string, rule: string, parameters: array<string, mixed>, invalidValue: mixed}

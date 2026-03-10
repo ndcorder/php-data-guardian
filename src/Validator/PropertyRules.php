@@ -16,5 +16,6 @@ final readonly class PropertyRules
         public array $rules,
         public bool $validateNested,
         public bool $isCollection,
-    ) {}
+    ) {
+    }
 }

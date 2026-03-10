@@ -13,13 +13,12 @@ final class ConditionalRequest
     public function __construct(
         #[NotBlank]
         public readonly string $type,
-
         #[RequiredIf(field: 'type', value: 'business')]
         public readonly string $companyName,
-
         #[When(callback: 'isAdmin')]
         public readonly string $adminCode,
-    ) {}
+    ) {
+    }
 
     public function isAdmin(): bool
     {

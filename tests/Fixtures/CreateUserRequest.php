@@ -15,12 +15,11 @@ final class CreateUserRequest
         #[NotBlank]
         #[Length(min: 2, max: 50)]
         public readonly string $name,
-
         #[NotBlank]
         #[Email]
         public readonly string $email,
-
         #[Range(min: 18, max: 120)]
         public readonly int $age,
-    ) {}
+    ) {
+    }
 }

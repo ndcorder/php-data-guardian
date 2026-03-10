@@ -12,5 +12,6 @@ final class CustomRuleDto
         #[NotBlank]
         #[Uppercase]
         public readonly string $code,
-    ) {}
+    ) {
+    }
 }
